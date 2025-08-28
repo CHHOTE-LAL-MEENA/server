@@ -1,9 +1,6 @@
 const Course = require("../models/course");
 
-// =======================
-// Get course content
-// Only for enrolled students, teacher, or admin
-// =======================
+// Get course content Only for enrolled students, teacher, or admin
 exports.getCourseContent = async (req, res) => {
   try {
     const course = await Course.findById(req.params.courseId).populate(
@@ -37,13 +34,10 @@ exports.getCourseContent = async (req, res) => {
   }
 };
 
-// =======================
-// Create a new course
-// Only teacher/admin
-// =======================
+// Create a new course Only teacher/admin
 exports.addCourse = async (req, res) => {
   try {
-    const { title, description, price, content } = req.body; // include content
+    const { title, description, price, content } = req.body;
 
     if (!title || !description) {
       return res
@@ -56,7 +50,7 @@ exports.addCourse = async (req, res) => {
       description,
       price: price || 0,
       teacher: req.user.id,
-      content: Array.isArray(content) ? content : [], // accept array if provided
+      content: Array.isArray(content) ? content : [],
     });
 
     await course.save();
@@ -87,7 +81,7 @@ exports.updateCourse = async (req, res) => {
         .json({ msg: "You are not authorized to update this course" });
     }
 
-    // Update fields if provided
+    // Update fields
     if (title) course.title = title;
     if (description) course.description = description;
     if (price !== undefined) course.price = price;
@@ -101,10 +95,7 @@ exports.updateCourse = async (req, res) => {
   }
 };
 
-// =======================
-// Delete a course
-// Only teacher/admin
-// =======================
+// Delete a course Only teacher/admin
 exports.deleteCourse = async (req, res) => {
   try {
     const { courseId } = req.params;
@@ -117,7 +108,9 @@ exports.deleteCourse = async (req, res) => {
       course.teacher.toString() !== req.user.id &&
       req.user.role !== "admin"
     ) {
-      return res.status(403).json({ msg: "Not authorized to delete this course" });
+      return res
+        .status(403)
+        .json({ msg: "Not authorized to delete this course" });
     }
 
     await Course.findByIdAndDelete(courseId);
@@ -128,10 +121,7 @@ exports.deleteCourse = async (req, res) => {
   }
 };
 
-// =======================
-// Add content to existing course
-// Only teacher/admin
-// =======================
+// Add content to existing course Only teacher/admin
 exports.addContentToCourse = async (req, res) => {
   try {
     const { courseId } = req.params;

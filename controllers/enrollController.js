@@ -2,13 +2,12 @@ const mongoose = require("mongoose");
 const Course = require("../models/course");
 const User = require("../models/user");
 
-// 📌 Student enrolls in a course
+// Student enrolls in a course
 exports.enrollInCourse = async (req, res) => {
   try {
     const course = await Course.findById(req.params.courseId);
     if (!course) return res.status(404).json({ msg: "Course not found" });
 
-    // 🔎 Ensure ObjectId string comparison
     const already = course.studentsEnrolled
       .map((sid) => sid.toString())
       .includes(req.user.id.toString());
@@ -19,11 +18,9 @@ exports.enrollInCourse = async (req, res) => {
         .json({ msg: "You are already enrolled in this course" });
     }
 
-    // 1️⃣ Add student in course (avoid duplicates using addToSet)
     course.studentsEnrolled.addToSet(req.user.id);
     await course.save();
 
-    // 2️⃣ Add course in user.enrolledCourses (also with addToSet)
     const updatedUser = await User.findByIdAndUpdate(
       req.user.id,
       { $addToSet: { enrolledCourses: course._id } },
@@ -32,14 +29,14 @@ exports.enrollInCourse = async (req, res) => {
 
     res.json({
       msg: "Enrolled successfully!",
-      enrolledCourses: updatedUser.enrolledCourses, // ✅ directly send list
+      enrolledCourses: updatedUser.enrolledCourses,
     });
   } catch (error) {
     res.status(500).json({ msg: error.message });
   }
 };
 
-// 📌 Teacher can see enrolled students
+// Teacher can see enrolled students
 exports.getEnrolledStudents = async (req, res) => {
   try {
     const course = await Course.findById(req.params.courseId).populate(

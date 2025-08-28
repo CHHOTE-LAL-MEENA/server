@@ -2,7 +2,7 @@ const User = require("../models/user");
 const Course = require("../models/course");
 const bcrypt = require("bcryptjs");
 
-// ✅ Already done: createTeacher
+// createTeacher
 exports.createTeacher = async (req, res) => {
   try {
     const { name, email, password, specialization } = req.body;
@@ -29,7 +29,7 @@ exports.createTeacher = async (req, res) => {
   }
 };
 
-// ✅ Update Teacher
+// Update Teacher
 exports.updateTeacher = async (req, res) => {
   try {
     const { id } = req.params;
@@ -49,7 +49,7 @@ exports.updateTeacher = async (req, res) => {
   }
 };
 
-// ✅ Delete Teacher
+// Delete Teacher
 exports.deleteTeacher = async (req, res) => {
   try {
     const { id } = req.params;
@@ -64,8 +64,7 @@ exports.deleteTeacher = async (req, res) => {
   }
 };
 
-
-// ✅ Get all users
+// Get all users
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password"); // exclude password
@@ -75,7 +74,7 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
-// ✅ Delete user
+// Delete user
 exports.deleteUser = async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
@@ -86,7 +85,7 @@ exports.deleteUser = async (req, res) => {
   }
 };
 
-// ✅ Create course
+// Create course
 exports.createCourse = async (req, res) => {
   try {
     const { title, description, category, price } = req.body;
@@ -105,7 +104,7 @@ exports.createCourse = async (req, res) => {
   }
 };
 
-// ✅ Update course
+// Update course
 exports.updateCourse = async (req, res) => {
   try {
     const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
@@ -118,7 +117,7 @@ exports.updateCourse = async (req, res) => {
   }
 };
 
-// ✅ Delete course
+// Delete course
 exports.deleteCourse = async (req, res) => {
   try {
     const course = await Course.findByIdAndDelete(req.params.id);
@@ -129,7 +128,7 @@ exports.deleteCourse = async (req, res) => {
   }
 };
 
-// ✅ Get all courses
+// Get all courses
 exports.getAllCourses = async (req, res) => {
   try {
     const courses = await Course.find();

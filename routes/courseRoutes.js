@@ -20,8 +20,8 @@ const {
 const router = express.Router();
 
 // Public routes
-router.get("/", getAllCourses); // all courses
-router.get("/:courseId", getCourseById); // course details
+router.get("/", getAllCourses); 
+router.get("/:courseId", getCourseById); 
 
 // Only teacher/admin can add course
 router.post("/", authMiddleware, authorizeRoles("teacher", "admin"), addCourse);

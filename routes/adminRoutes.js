@@ -8,7 +8,7 @@ const {
   deleteCourse,
   getAllCourses,
   updateTeacher,
-  deleteTeacher
+  deleteTeacher,
 } = require("../controllers/adminController");
 const {
   authMiddleware,
@@ -41,7 +41,7 @@ router.post(
   createTeacher
 );
 
-// ✅ Update teacher
+// Update teacher
 router.put(
   "/teachers/:id",
   authMiddleware,
@@ -49,7 +49,7 @@ router.put(
   updateTeacher
 );
 
-// ✅ Delete teacher
+// Delete teacher
 router.delete(
   "/teachers/:id",
   authMiddleware,

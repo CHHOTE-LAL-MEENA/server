@@ -1,4 +1,3 @@
-// controllers/userController.js
 const Course = require("../models/course");
 
 exports.getMyCourses = async (req, res) => {

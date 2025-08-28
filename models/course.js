@@ -23,7 +23,7 @@ const courseSchema = new mongoose.Schema(
           enum: ["video", "pdf", "text"],
           default: "video",
         },
-        url: String, // for video links, PDFs, etc.
+        url: String,
       },
     ],
     teacher: {

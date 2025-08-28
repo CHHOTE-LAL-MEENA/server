@@ -44,7 +44,6 @@ exports.loginUser = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(400).json({ msg: "Invalid credentials" });
 
-    // Role-specific login message (optional)
     let loginMessage = "Login successful";
     if (user.role === "student") loginMessage = "Student login successful";
     if (user.role === "teacher") loginMessage = "Teacher login successful";
